@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Vacanices: Careers @ Technopark</title>
+    <link rel="icon" href="{% static 'technopark_image/titlee.jpg' %}" class="icon-top">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+         <img src="{% static '/technopark_image/tp-logo.png' %}" alt="Logo"class="logo" >
+    </div>
+
+    <div class="nav-center">
+        <img src="{% static '/technopark_image/en.svg' %}" alt="Logo"class="logonew" >
+    </div>
+
+    <div class="nav-right">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</header>
+
+<div class="banner">
+    <img src="{% static '/technopark_image/237.jpg' %}" alt="">
+</div>
+
+<div class="content">
+    <h1>Opportunities In An Environment</h1></br>
+    <h2>Where You Can Thrive.</h2>
+ <hr>
+</div>
+
+<div class="search-section">
+    <form>
+        <input type="text" placeholder="Search By Job Description / Company Name">
+
+        <select>
+            <option>Job Posting & Walk-In Drives</option>
+            <option>Job Posting</option>
+            <option>Walk-In Drives</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div class="job-container">
+{% for i in details %}
+<div class="job-card">
+    <div class="job-left">
+       <img src="{{ details.images.url }}" alt="Job Image" width="300">
+    </div>
+    <div class="job-right">
+        <a href='{% url "display" i.id   %}'><h2>{{i.job_requirement}}</h2></a>
+        <p class="closing">Closing Date: {{i.job_closing_date}}</p>
+        <p class="job-company">{{i.company_name}}</p>
+        <p class="posted">Posted On: {{i.job_posted_date}}</p>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
