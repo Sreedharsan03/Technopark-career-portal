@@ -53,15 +53,29 @@
 <div class="job-container">
 {% for i in details %}
 <div class="job-card">
+
     <div class="job-left">
-       <img src="{{ details.images.url }}" alt="Job Image" width="300">
+        {% if i.images %}
+            <img src="{{ i.images.url }}" alt="Job Image">
+        {% endif %}
     </div>
+
     <div class="job-right">
-        <a href='{% url "display" i.id   %}'><h2>{{i.job_requirement}}</h2></a>
-        <p class="closing">Closing Date: {{i.job_closing_date}}</p>
-        <p class="job-company">{{i.company_name}}</p>
-        <p class="posted">Posted On: {{i.job_posted_date}}</p>
+        <a href="{% url 'display' i.id %}">
+            <h2>{{ i.job_requirement }}</h2>
+        </a>
+
+        <p class="closing">
+            Closing Date: {{ i.job_closing_date|date:"d M Y" }}
+        </p>
+
+        <p class="job-company">{{ i.company_name }}</p>
+
+        <p class="posted">
+            Posted On: {{ i.job_posted_date|date:"d M Y" }}
+        </p>
     </div>
+
 </div>
 {% endfor %}
 </div>

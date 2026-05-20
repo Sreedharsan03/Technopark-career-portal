@@ -174,8 +174,8 @@ body{
 }
 
 .job-left img{
-    width:70px;
-    height:70px;
+    width:150px;
+    height:120px;
     object-fit:contain;
 }
 
